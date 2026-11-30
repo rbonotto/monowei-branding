@@ -1,0 +1,36 @@
+# monowei.com: a página da assinatura em /branding. O resto vai para o site institucional
+# (302, temporário: um site próprio no monowei.com pode ocupar a raiz depois).
+# TLS fica com o proxy do EasyPanel; aqui é só HTTP na porta 80.
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	handle /api/health {
+		header Content-Type application/json
+		header Cache-Control no-store
+		templates {
+			mime application/json
+		}
+		respond `{{- $inicio := toDate "2006-01-02T15:04:05Z07:00" (env "STARTED_AT") -}}
+{{- $s := int ((now).Sub $inicio).Seconds -}}
+{{- $h := div $s 3600 -}}{{- $m := div (mod $s 3600) 60 -}}
+{"status":"ok","started_at":"{{ env "STARTED_AT" }}","uptime_seconds":{{ $s }},"uptime_human":"{{ if gt $h 0 }}{{ $h }}h {{ end }}{{ if lt $s 60 }}{{ $s }}s{{ else }}{{ $m }}m{{ end }}"}` 200
+	}
+
+	# Sem a barra final os caminhos relativos da página quebram.
+	redir /branding /branding/ 308
+
+	handle /branding/* {
+		root * /srv
+		encode zstd gzip
+		header /branding/arquivos/* Cache-Control "public, max-age=3600"
+		header /branding/fontes/* Cache-Control "public, max-age=86400"
+		file_server
+	}
+
+	handle {
+		redir https://monowei.com.br 302
+	}
+}

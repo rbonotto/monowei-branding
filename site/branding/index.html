@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monowei · assinatura</title>
+  <meta name="description" content="A assinatura MONOWEI 物為 em arquivos vetoriais, para baixar.">
+  <style>
+    @font-face { font-family: "Outfit Light"; src: url(fontes/Outfit-Light.otf) format("opentype"); font-weight: 300; font-display: swap; }
+    :root {
+      --bg: #ffffff; --fg: #0b0a0c; --muted: #757378; --line: #e4e3e6; --palco: #f3f3f3; --tinta: #0b0a0c;
+      --sans: "Outfit Light", "Outfit", system-ui, -apple-system, sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0b0a0c; --fg: #f4f4f5; --muted: #9a989e; --line: #2a292e; --palco: #18171b; --tinta: #ffffff; color-scheme: dark; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.55; }
+    .pagina { max-width: 1080px; margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-left, 0px)) 80px; }
+    .rotulo { font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--sans); font-weight: 300; font-size: clamp(30px, 5vw, 46px); letter-spacing: .02em; line-height: 1.1; margin: 10px 0 8px; }
+    .intro { color: var(--muted); max-width: 640px; margin: 0; }
+
+    .palco { position: relative; margin: 36px 0 12px; border-radius: 18px; background: var(--palco); color: var(--tinta); min-height: clamp(200px, 34vw, 380px); display: grid; place-items: center; padding: 40px 6%; transition: background .3s, color .3s; }
+    .palco.claro { background: #f3f3f3; color: #0b0a0c; }
+    .palco.escuro { background: #0b0a0c; color: #ffffff; }
+    #marca { width: 100%; display: flex; justify-content: center; }
+    .palco svg { width: min(100%, 860px); height: auto; display: block; }
+    .fundos { display: flex; gap: 6px; justify-content: flex-end; }
+    .fundos button { font: inherit; font-size: 12.5px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; height: 30px; padding: 0 14px; cursor: pointer; }
+    .fundos button[aria-pressed="true"] { color: var(--fg); border-color: var(--fg); }
+
+    .nome { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 28px; margin: 40px 0 8px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .nome h2 { font-family: var(--sans); font-weight: 300; font-size: 22px; letter-spacing: .04em; margin: 4px 0 4px; }
+    .nome p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .baixar { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .baixar-cab { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
+    .baixar-cab h2 { font-family: var(--sans); font-weight: 300; font-size: 26px; margin: 4px 0 0; }
+    .tudo { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 18px; }
+    .arquivo { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit; transition: border-color .2s; }
+    .arquivo:hover, .arquivo:focus-visible { border-color: var(--fg); }
+    .miniatura { width: 64px; height: 44px; border-radius: 8px; display: grid; place-items: center; padding: 6px; }
+    .miniatura.preto { background: #f3f3f3; }
+    .miniatura.branco { background: #0b0a0c; }
+    .miniatura img { width: 100%; height: auto; }
+    .arquivo b { display: block; font-size: 14px; font-weight: 600; }
+    .arquivo small { color: var(--muted); font-size: 12.5px; }
+    .nota { margin-top: 26px; color: var(--muted); font-size: 13px; max-width: 720px; }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <main class="pagina">
+    <span class="rotulo">Monowei · identidade</span>
+    <h1>Assinatura</h1>
+    <p class="intro">MONOWEI e, ao lado, 物為. Os arquivos abaixo são contornos vetoriais: abrem em qualquer programa e não precisam de fonte instalada.</p>
+
+    <figure class="palco" id="palco" aria-label="Assinatura MONOWEI 物為">
+      <div id="marca" aria-hidden="true"></div>
+    </figure>
+    <div class="fundos" role="group" aria-label="Fundo da prévia">
+      <button type="button" data-fundo="auto" aria-pressed="true">Automático</button>
+      <button type="button" data-fundo="claro" aria-pressed="false">Claro</button>
+      <button type="button" data-fundo="escuro" aria-pressed="false">Escuro</button>
+    </div>
+
+    <section class="nome" aria-label="Composição">
+      <div><span class="rotulo">Nome</span><h2>MONOWEI</h2><p>Caixa alta leve e bem espaçada. Outfit Light, espaço entre letras de 0,34 do corpo.</p></div>
+      <div><span class="rotulo">Ideogramas</span><h2>物為</h2><p>物 (mono, a coisa) e 為 (wéi, fazer). Noto Sans SC Light, centrado na altura das maiúsculas.</p></div>
+      <div><span class="rotulo">Cores</span><h2>#0b0a0c · #ffffff</h2><p>Preto sobre claro, branco sobre escuro. Sem fio entre o nome e os ideogramas.</p></div>
+    </section>
+
+    <section class="baixar" aria-labelledby="t-baixar">
+      <div class="baixar-cab">
+        <div><span class="rotulo">Arquivos</span><h2 id="t-baixar">Baixar a assinatura</h2></div>
+        <a class="tudo" href="monowei-assinatura.zip" download>Baixar tudo (.zip, 304 KB)</a>
+      </div>
+      <div class="grade" id="grade"></div>
+      <p class="nota">SVG e PDF são vetor: use em impressão, sinalização e no que precisar escalar. PNG tem fundo transparente, para quando o programa não aceitar vetor. O SVG "cor do texto" herda a cor de onde for colocado, útil em páginas da web.</p>
+    </section>
+
+    <footer>
+      <span>Monowei</span>
+      <span>MONOWEI em Outfit e 物為 em Noto Sans SC, as duas sob a SIL Open Font License</span>
+    </footer>
+  </main>
+
+  <script>
+    const ARQUIVOS = [
+      ['monowei-assinatura-preto.svg', 'SVG · preto', 'vetor, 5,4 KB', 'preto'],
+      ['monowei-assinatura-branco.svg', 'SVG · branco', 'vetor, 5,4 KB', 'branco'],
+      ['monowei-assinatura-preto.pdf', 'PDF · preto', 'vetor, 8,2 KB', 'preto'],
+      ['monowei-assinatura-branco.pdf', 'PDF · branco', 'vetor, 8,2 KB', 'branco'],
+      ['monowei-assinatura-preto-2000px.png', 'PNG · preto', '2000 px, fundo transparente', 'preto'],
+      ['monowei-assinatura-branco-2000px.png', 'PNG · branco', '2000 px, fundo transparente', 'branco'],
+      ['monowei-assinatura-preto-4000px.png', 'PNG · preto', '4000 px, fundo transparente', 'preto'],
+      ['monowei-assinatura-branco-4000px.png', 'PNG · branco', '4000 px, fundo transparente', 'branco'],
+      ['monowei-assinatura-cor-do-texto.svg', 'SVG · cor do texto', 'vetor, herda a cor', 'preto'],
+    ];
+    const miniatura = (cor) => `arquivos/monowei-assinatura-${cor}.svg`;
+    document.getElementById('grade').innerHTML = ARQUIVOS.map(([arquivo, nome, detalhe, cor]) =>
+      `<a class="arquivo" href="arquivos/${arquivo}" download><span class="miniatura ${cor}"><img src="${miniatura(cor)}" alt=""></span><span><b>${nome}</b><small>${detalhe}</small></span></a>`).join('');
+
+    fetch('arquivos/monowei-assinatura-cor-do-texto.svg').then((r) => r.text()).then((svg) => {
+      document.getElementById('marca').innerHTML = svg;
+    });
+
+    const palco = document.getElementById('palco');
+    document.querySelectorAll('[data-fundo]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-fundo]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      palco.classList.toggle('claro', b.dataset.fundo === 'claro');
+      palco.classList.toggle('escuro', b.dataset.fundo === 'escuro');
+    }));
+  </script>
+</body>
+</html>
