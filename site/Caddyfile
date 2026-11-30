@@ -1,13 +1,14 @@
-# monowei.com: a página da assinatura em /branding. O resto vai para o site institucional
-# (302, temporário: um site próprio no monowei.com pode ocupar a raiz depois).
-# TLS fica com o proxy do EasyPanel; aqui é só HTTP na porta 80.
+# monowei.com.br/branding: a página da assinatura. O proxy do EasyPanel manda para cá só o
+# caminho /branding do domínio; o resto do monowei.com.br continua no serviço monowei-web.
+# Se algo fora de /branding chegar aqui, volta para a raiz do site. TLS fica com o proxy.
 {
 	admin off
 	auto_https off
 }
 
 :80 {
-	handle /api/health {
+	# /api/health é do monowei-web; o deste serviço fica dentro do caminho dele.
+	handle /branding/api/health {
 		header Content-Type application/json
 		header Cache-Control no-store
 		templates {
@@ -31,6 +32,6 @@
 	}
 
 	handle {
-		redir https://monowei.com.br 302
+		redir https://monowei.com.br/ 302
 	}
 }
